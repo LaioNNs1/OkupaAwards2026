@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Okupa Awards 2026 | Gala de Premiación</title>
+  
+  <!-- Meta tags sociales -->
+  <meta name="description" content="Ceremonia oficial de fin de año del grupo Okupa. Votá a tus nominados favoritos en las distintas categorías." />
+  <meta property="og:title" content="Okupa Awards 2026" />
+  <meta property="og:description" content="Votación oficial de la 4ª edición de los Okupa Awards. ¡Elegí a los ganadores del año!" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              300: '#fbe38e',
+              400: '#ffd700',
+              500: '#d4af37',
+              600: '#aa7a1e',
+              700: '#845d14'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Estilos Personalizados -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="selection:bg-amber-500 selection:text-black">
+
+  <!-- Acento de Alfombra Roja Superior -->
+  <div class="red-carpet-accent fixed top-0 left-0 right-0 z-50"></div>
+
+  <!-- NAVBAR SUPERIOR CON LOGO Y NAVEGACIÓN ENTRE PÁGINAS -->
+  <nav class="sticky top-0 z-40 glass-panel border-b border-amber-500/20 px-3 sm:px-8 py-2.5 backdrop-blur-md bg-black/85">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      
+      <!-- LOGO ARRIBA A LA IZQUIERDA: OKUPA AWARDS EN BLANCO Y MISMA FUENTE/TAMAÑO COMPACTO -->
+      <a href="#inicio" onclick="navigateToPage('inicio'); return false;" class="flex items-center gap-3 sm:gap-3.5 group py-1 cursor-pointer">
+        <div class="relative h-14 sm:h-16 w-auto flex items-center justify-center">
+          <img 
+            src="assets/logo.png" 
+            alt="Okupa Awards Logo" 
+            class="h-full w-auto object-contain logo-glow"
+          />
+        </div>
+        <div class="flex flex-col justify-center select-none -space-y-1">
+          <span class="font-brand text-2xl sm:text-3xl font-black text-white leading-none tracking-tight drop-shadow-sm">
+            OKUPA
+          </span>
+          <span class="font-brand text-2xl sm:text-3xl font-black text-white leading-none tracking-tight drop-shadow-sm">
+            AWARDS
+          </span>
+        </div>
+      </a>
+
+      <!-- PESTAÑAS DE NAVEGACIÓN -->
+      <div class="flex items-center gap-1.5 sm:gap-3">
+        <button 
+          id="nav-btn-inicio"
+          onclick="navigateToPage('inicio')" 
+          class="nav-tab active text-xs sm:text-sm font-semibold tracking-wider text-slate-300 hover:text-white uppercase transition px-3 sm:px-4 py-2 rounded-xl border border-transparent hover:bg-white/5 flex items-center gap-1.5"
+        >
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Inicio</span>
+        </button>
+
+        <button 
+          id="nav-btn-votar"
+          onclick="navigateToPage('votar')" 
+          class="nav-tab text-xs sm:text-sm font-semibold tracking-wider text-slate-300 hover:text-white uppercase transition px-3 sm:px-4 py-2 rounded-xl border border-transparent hover:bg-white/5 flex items-center gap-1.5"
+        >
+          <i data-lucide="vote" class="w-4 h-4 text-amber-400"></i>
+          <span>Votar</span>
+        </button>
+
+        <button 
+          id="nav-btn-historico"
+          onclick="navigateToPage('historico')" 
+          class="nav-tab text-xs sm:text-sm font-semibold tracking-wider text-slate-300 hover:text-white uppercase transition px-2.5 sm:px-4 py-2 rounded-xl border border-transparent hover:bg-white/5 flex items-center gap-1.5"
+        >
+          <i data-lucide="history" class="w-4 h-4 text-amber-400"></i>
+          <span class="hidden xs:inline sm:inline">Archivo</span>
+          <span class="hidden sm:inline">Histórico</span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR PRINCIPAL DE PÁGINAS ANIMADAS -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================================================================== -->
+    <!-- PÁGINA 1: INICIO (HOME / COUNTDOWN / CTA)                            -->
+    <!-- ==================================================================== -->
+    <div id="page-inicio" class="page-view active">
+      
+      <!-- HERO DE INICIO -->
+      <div class="relative pt-6 sm:pt-10 pb-12 sm:pb-16 text-center overflow-hidden">
+        
+        <!-- Resplandor ambiental de fondo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[300px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto relative z-10">
+          
+          <!-- Logo Grande Central Decorativo con Borde Negro Brillante -->
+          <div class="w-28 h-28 sm:w-36 sm:h-36 mx-auto mb-6 flex items-center justify-center animate-float">
+            <img 
+              src="assets/logo.png" 
+              alt="Trofeo Okupa Awards" 
+              class="w-full h-full object-contain trophy-shiny-black"
+            />
+          </div>
+
+          <!-- Título de Gala -->
+          <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold font-gala tracking-tight uppercase mb-3 text-gold-gradient drop-shadow-lg">
+            Okupa Awards 2026
+          </h1>
+
+          <p class="text-slate-100 text-xl sm:text-2xl font-bold max-w-2xl mx-auto tracking-wide mt-2 drop-shadow-sm">
+            La noche más esperada del año
+          </p>
+
+          <!-- SECCIÓN CUENTA REGRESIVA -->
+          <div class="mt-8 pt-6 border-t border-white/10 max-w-xl mx-auto">
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3 flex items-center justify-center gap-1.5">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+              Comienzo de la gala
+            </p>
+            
+            <div class="flex items-center justify-center gap-2 sm:gap-4 text-white">
+              <div class="countdown-box text-center">
+                <span id="countdown-days" class="text-2xl sm:text-3xl font-extrabold font-gala text-amber-300 block">--</span>
+                <span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-medium">Días</span>
+              </div>
+              <span class="text-amber-500 font-bold text-xl sm:text-2xl">:</span>
+              <div class="countdown-box text-center">
+                <span id="countdown-hours" class="text-2xl sm:text-3xl font-extrabold font-gala text-amber-300 block">--</span>
+                <span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-medium">Horas</span>
+              </div>
+              <span class="text-amber-500 font-bold text-xl sm:text-2xl">:</span>
+              <div class="countdown-box text-center">
+                <span id="countdown-minutes" class="text-2xl sm:text-3xl font-extrabold font-gala text-amber-300 block">--</span>
+                <span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-medium">Min</span>
+              </div>
+              <span class="text-amber-500 font-bold text-xl sm:text-2xl">:</span>
+              <div class="countdown-box text-center">
+                <span id="countdown-seconds" class="text-2xl sm:text-3xl font-extrabold font-gala text-amber-300 block">--</span>
+                <span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-medium">Seg</span>
+              </div>
+            </div>
+
+            <!-- BOTÓN "VOTAR AHORA" DEBAJO DEL CONTADOR -->
+            <div class="mt-8 pt-2">
+              <button 
+                onclick="navigateToPage('votar')" 
+                id="hero-vote-cta"
+                class="btn-gold px-8 sm:px-12 py-4 rounded-xl text-base sm:text-lg uppercase tracking-wider inline-flex items-center justify-center gap-3 shadow-[0_0_35px_rgba(212,175,55,0.45)] group transition-all cursor-pointer w-full sm:w-auto"
+              >
+                <i data-lucide="vote" class="w-5 h-5 text-black"></i>
+                <span class="font-extrabold">VOTAR AHORA</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-black transition-transform group-hover:translate-x-1"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETAS ACCESO RÁPIDO EN INICIO -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        
+        <!-- Tarjeta Votación -->
+        <div 
+          onclick="navigateToPage('votar')"
+          class="glass-panel rounded-2xl p-6 sm:p-8 cursor-pointer hover:border-amber-500/50 transition-all duration-300 group hover:shadow-[0_0_25px_rgba(212,175,55,0.15)] flex flex-col justify-between"
+        >
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold font-gala text-white group-hover:text-amber-300 transition-colors mb-2">
+              Urna Oficial 2026
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              5 categorías en disputa: El Momento del Año, El Fail, MVP del Grupo, Frase Célebre y Mejor Bajón. Boleta única y secreta.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+            <span>Ir a la votación</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+        <!-- Tarjeta Archivo Histórico -->
+        <div 
+          onclick="navigateToPage('historico')"
+          class="glass-panel rounded-2xl p-6 sm:p-8 cursor-pointer hover:border-amber-500/50 transition-all duration-300 group hover:shadow-[0_0_25px_rgba(212,175,55,0.15)] flex flex-col justify-between"
+        >
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <i data-lucide="history" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold font-gala text-white group-hover:text-amber-300 transition-colors mb-2">
+              Salón de la Fama
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Explorá las anécdotas, ganadores y bloopers memorables de las ediciones 2023, 2024 y 2025 que crearon nuestra tradición.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+            <span>Explorar archivo histórico</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- PÁGINA 2: SECCIÓN DE VOTACIÓN                                       -->
+    <!-- ==================================================================== -->
+    <div id="page-votar" class="page-view">
+      
+      <!-- Encabezado de la página de Votar -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 mb-3">
+          <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+          <span>Edición 2026 • Urna Oficial</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold font-gala text-gold-gradient">
+          Votación Okupa Awards
+        </h2>
+        <p class="text-slate-400 text-sm max-w-xl mx-auto mt-2">
+          Elegí a tus nominados favoritos en cada categoría. Recordá que solo se puede votar una vez.
+        </p>
+      </div>
+
+      <!-- ESTADO 1: FORMULARIO DE VOTACIÓN -->
+      <section id="voting-section" class="space-y-10">
+        
+        <!-- BARRA DE IDENTIFICACIÓN Y PROGRESO -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden border border-amber-500/30">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            
+            <!-- Identificación de Usuario -->
+            <div>
+              <label for="friend-select" class="block text-sm font-bold text-amber-300 uppercase tracking-wider mb-2 flex items-center gap-2">
+                <i data-lucide="user-check" class="w-4 h-4 text-amber-400"></i>
+                <span>Paso 1: ¿Quién sos?</span>
+              </label>
+              <p class="text-xs text-slate-400 mb-3">
+                Seleccioná tu nombre para registrar tu boleta única. Cada persona puede votar una sola vez.
+              </p>
+              
+              <div class="space-y-2">
+                <select 
+                  id="friend-select" 
+                  class="w-full bg-slate-900/90 text-white border border-amber-500/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition cursor-pointer"
+                >
+                  <!-- Opciones dinámicas de amigos -->
+                </select>
+
+                <input 
+                  type="text" 
+                  id="custom-name-input" 
+                  placeholder="Escribe tu nombre o apodo aquí..." 
+                  class="w-full bg-slate-900/90 text-white border border-amber-500/40 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition hidden placeholder-slate-500"
+                />
+              </div>
+            </div>
+
+            <!-- Barra de Progreso de Votación -->
+            <div class="bg-black/30 p-5 rounded-xl border border-white/5">
+              <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2">
+                <span class="text-slate-300 flex items-center gap-1.5">
+                  <i data-lucide="list-checks" class="w-4 h-4 text-amber-400"></i>
+                  Progreso de tu Boleta
+                </span>
+                <span id="voting-progress-text" class="text-amber-400 font-bold">0 de 5 categorías votadas (0%)</span>
+              </div>
+
+              <!-- Track de la barra -->
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-white/5">
+                <div id="voting-progress-bar" class="progress-bar-fill h-full rounded-full w-0"></div>
+              </div>
+
+              <p class="text-[11px] text-slate-400 mt-2 italic text-right">
+                Toca cada tarjeta para elegir tu candidato en cada categoría.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CONTENEDOR DINÁMICO DE CATEGORÍAS -->
+        <div id="categories-container" class="space-y-12">
+          <!-- Generado dinámicamente por app.js -->
+        </div>
+
+        <!-- FOOTER DE ENVÍO DE BOLETA -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 text-center border-t-2 border-amber-500/50 shadow-2xl">
+          <h3 class="text-xl sm:text-2xl font-bold font-gala text-white mb-2">
+            ¿Listo para consagrar a los ganadores?
+          </h3>
+          <p id="validation-notice" class="text-sm text-amber-400 font-medium mb-6">
+            ⚠️ Por favor, selecciona o escribe tu nombre arriba para identificarte.
+          </p>
+
+          <button 
+            id="submit-votes-btn" 
+            disabled
+            class="btn-gold px-8 sm:px-12 py-4 rounded-xl text-base sm:text-lg uppercase tracking-wider inline-flex items-center justify-center gap-3 w-full sm:w-auto cursor-pointer"
+          >
+            <i data-lucide="send" class="w-5 h-5"></i>
+            <span>Enviar mis Votos</span>
+          </button>
+
+          <p class="text-xs text-slate-500 mt-4 max-w-md mx-auto">
+            🔒 Una vez enviado, el sistema bloqueará tu navegador para evitar votos dobles y asegurar elecciones justas y transparentes.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ESTADO 2: PANTALLA "YA VOTÓ" -->
+      <section id="already-voted-section" class="hidden">
+        <div class="max-w-2xl mx-auto glass-panel rounded-3xl p-8 sm:p-12 text-center border-2 border-amber-500/40 shadow-2xl relative overflow-hidden">
+          <!-- Resplandor festivo -->
+          <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-amber-500/20 rounded-full blur-[90px]"></div>
+
+          <div class="relative z-10">
+            <!-- Icono de Trofeo -->
+            <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-tr from-amber-600 via-amber-400 to-amber-200 text-black flex items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.6)] animate-float">
+              <i data-lucide="trophy" class="w-12 h-12 stroke-[2.2]"></i>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold font-gala text-gold-gradient mb-3">
+              ¡Voto Registrado con Éxito!
+            </h2>
+
+            <p class="text-lg text-slate-200 mb-2">
+              ¡Ya están registrados tus votos para los <strong class="text-amber-400">Okupa Awards 2026</strong>!
+            </p>
+            <p class="text-sm text-slate-400 mb-8">
+              Muchas gracias por participar, <span id="voter-name-display" class="text-white font-bold underline decoration-amber-400">Amigo</span>. Tu aporte ha quedado sellado en la urna oficial.
+            </p>
+
+            <!-- Resumen de votos emitidos -->
+            <div class="bg-black/50 rounded-2xl p-5 border border-white/10 text-left mb-8">
+              <h4 class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                Resumen de tus Elecciones
+              </h4>
+              <div id="summary-votes-list" class="space-y-2.5">
+                <!-- Renderizado dinámicamente -->
+              </div>
+            </div>
+
+            <!-- Botón de compartir en WhatsApp y Ver Archivo -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button 
+                id="share-whatsapp-btn"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-900/30 cursor-pointer"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Avisar al Grupo por WhatsApp</span>
+              </button>
+
+              <button 
+                onclick="navigateToPage('historico')"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-sm flex items-center justify-center gap-2 transition border border-amber-500/30 cursor-pointer"
+              >
+                <i data-lucide="history" class="w-4 h-4"></i>
+                <span>Ver Salón de la Fama</span>
+              </button>
+            </div>
+
+            <!-- Botón discreto de reinicio (Modo Admin / Testing) -->
+            <div class="mt-8 pt-6 border-t border-white/10">
+              <button 
+                id="admin-reset-btn" 
+                class="text-xs text-slate-500 hover:text-amber-400 transition underline underline-offset-4 flex items-center justify-center gap-1 mx-auto cursor-pointer"
+              >
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Reiniciar voto en este navegador (Modo Admin / Testing)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- PÁGINA 3: ARCHIVO HISTÓRICO                                         -->
+    <!-- ==================================================================== -->
+    <div id="page-historico" class="page-view">
+      
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-5xl font-extrabold font-gala text-gold-gradient mb-2">
+          Archivo Histórico
+        </h2>
+        <p class="text-slate-400 text-sm max-w-xl mx-auto">
+          Reviví los hitos, papelones y grandes momentos que forjaron la leyenda de los Okupa Awards.
+        </p>
+
+        <!-- 3 SUBPESTAÑAS DE NAVEGACIÓN -->
+        <div class="flex items-center justify-center gap-2 sm:gap-3 mt-6 flex-wrap">
+          <button 
+            id="subtab-btn-anos"
+            onclick="switchHistoricoSubtab('anos')" 
+            class="subtab-pill active px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-sm"
+          >
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>Histórico por Año</span>
+          </button>
+
+          <button 
+            id="subtab-btn-perfiles"
+            onclick="switchHistoricoSubtab('perfiles')" 
+            class="subtab-pill px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-sm"
+          >
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Perfiles</span>
+          </button>
+
+          <button 
+            id="subtab-btn-rankings"
+            onclick="switchHistoricoSubtab('rankings')" 
+            class="subtab-pill px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-sm"
+          >
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span>Rankings y Estadísticas</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 1: HISTÓRICO POR AÑO (Actual) -->
+      <div id="subview-anos" class="historico-subview active">
+        <div id="nostalgia-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Renderizado dinámicamente por app.js -->
+        </div>
+      </div>
+
+      <!-- SUBVISTA 2: PERFILES DE LOS OKUPAS -->
+      <div id="subview-perfiles" class="historico-subview">
+        <div id="profiles-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Renderizado dinámicamente por app.js -->
+        </div>
+      </div>
+
+      <!-- SUBVISTA 3: RANKINGS Y ESTADÍSTICAS -->
+      <div id="subview-rankings" class="historico-subview">
+        <div id="rankings-container" class="space-y-6">
+          <!-- Renderizado dinámicamente por app.js -->
+        </div>
+      </div>
+
+      <!-- Botón para volver a Inicio o Votar -->
+      <div class="mt-12 text-center pt-6 border-t border-white/10">
+        <button 
+          onclick="navigateToPage('votar')" 
+          class="btn-gold px-8 py-3.5 rounded-xl text-sm uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-lg"
+        >
+          <i data-lucide="vote" class="w-4 h-4 text-black"></i>
+          <span>Ir a Votar en la Edición 2026</span>
+        </button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER ELEGANTE -->
+  <footer class="mt-20 border-t border-amber-500/20 py-8 px-4 text-center text-slate-500 text-xs">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <img src="assets/logo.png" alt="Logo" class="w-6 h-6 object-contain opacity-70" />
+        <span class="text-slate-300 font-brand tracking-wider text-sm font-bold">
+          OKUPA AWARDS • 2026
+        </span>
+      </div>
+      <p class="text-[11px] text-slate-600">
+        Sistema de votación única con almacenamiento local y webhook seguro.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

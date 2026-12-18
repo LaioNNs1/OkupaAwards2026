@@ -1,0 +1,362 @@
+/* ==========================================================================
+   OKUPA AWARDS 2026 - ESTILOS PERSONALIZADOS & ALFOMBRA ROJA
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@800;900&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap');
+
+:root {
+  --bg-main: #0a0a0f;
+  --bg-card: rgba(18, 18, 26, 0.75);
+  --bg-card-hover: rgba(28, 28, 40, 0.85);
+  --gold-primary: #d4af37;
+  --gold-light: #fbe38e;
+  --gold-dark: #997a15;
+  --gold-glow: rgba(212, 175, 55, 0.35);
+  --ruby-glow: rgba(239, 68, 68, 0.25);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+    radial-gradient(circle at 10% 40%, rgba(120, 20, 60, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 90% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(30, 27, 75, 0.18) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* Tipografía de Marca Moderna */
+.font-brand {
+  font-family: 'Outfit', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Tipografía de Gala */
+.font-gala {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.08em;
+}
+
+.font-italic-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+.logo-glow {
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4)) drop-shadow(0 0 2px #000000);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo-glow:hover {
+  filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.7)) drop-shadow(0 0 3px #000000);
+  transform: scale(1.05);
+}
+
+/* Trofeo central con borde negro brillante */
+.trophy-shiny-black {
+  filter: 
+    drop-shadow(0 0 1px #000000) 
+    drop-shadow(0 0 3px rgba(0, 0, 0, 0.95)) 
+    drop-shadow(0 0 8px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 6px 16px rgba(0, 0, 0, 0.95));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.trophy-shiny-black:hover {
+  filter: 
+    drop-shadow(0 0 2px #000000) 
+    drop-shadow(0 0 6px rgba(0, 0, 0, 1)) 
+    drop-shadow(0 0 16px rgba(212, 175, 55, 0.35));
+}
+
+.brand-text-white {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+/* Transiciones entre Páginas (SPA) */
+.page-view {
+  display: none;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-view.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subpestañas del Archivo Histórico */
+.subtab-pill {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(18, 18, 28, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+}
+
+.subtab-pill:hover {
+  background: rgba(30, 30, 46, 0.9);
+  color: #f8fafc;
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.subtab-pill.active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0.08) 100%) !important;
+  color: #ffd700 !important;
+  border-color: rgba(212, 175, 55, 0.6) !important;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.historico-subview {
+  display: none;
+}
+
+.historico-subview.active {
+  display: block;
+  animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Navegación activa */
+.nav-tab {
+  transition: all 0.25s ease;
+}
+
+.nav-tab.active {
+  color: #ffd700 !important;
+  background: rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 175, 55, 0.45) !important;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+/* Efectos de Texto Dorado Metálico */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #fff2a3 0%, #d4af37 50%, #aa7a1e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-silver-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-ruby-gradient {
+  background: linear-gradient(135deg, #fca5a5 0%, #ef4444 50%, #991b1b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Brillo y Resplandor */
+.gold-glow {
+  box-shadow: 0 0 25px var(--gold-glow);
+}
+
+.gold-glow-lg {
+  box-shadow: 0 0 45px rgba(212, 175, 55, 0.45);
+}
+
+.gold-glow-text {
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+/* Fondo Glassmorphism */
+.glass-panel {
+  background: rgba(18, 18, 28, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.glass-panel-subtle {
+  background: rgba(18, 18, 28, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Botones de Gala */
+.btn-gold {
+  background: linear-gradient(135deg, #e5c05d 0%, #d4af37 50%, #b38b1f 100%);
+  color: #0b0b0f;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.55);
+  background: linear-gradient(135deg, #fbe38e 0%, #e0bd4a 50%, #c49929 100%);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: grayscale(0.5);
+}
+
+/* Tarjetas de Nominados */
+.nominee-card {
+  position: relative;
+  background: rgba(19, 19, 29, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+}
+
+.nominee-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.nominee-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.45);
+  background: rgba(27, 27, 42, 0.95);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+/* Tarjeta Seleccionada */
+.nominee-card.selected {
+  border-color: var(--gold-primary) !important;
+  background: rgba(36, 32, 22, 0.92) !important;
+  box-shadow: 0 0 0 2px var(--gold-primary), 0 12px 30px rgba(212, 175, 55, 0.25) !important;
+  transform: translateY(-2px);
+}
+
+.nominee-card.selected .selection-badge {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+.nominee-card.selected .card-image-wrapper {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Indicador de Selección (Tilde dorado) */
+.selection-badge {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Contador Regresivo */
+.countdown-box {
+  background: rgba(14, 14, 22, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  min-width: 65px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6), 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 640px) {
+  .countdown-box {
+    padding: 0.75rem 1.25rem;
+    min-width: 85px;
+  }
+}
+
+/* Barra de Progreso */
+.progress-bar-fill {
+  transition: width 0.4s ease-out;
+  background: linear-gradient(90deg, #b38b1f 0%, #d4af37 50%, #fbe38e 100%);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+}
+
+/* Animaciones */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-effect {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 4s infinite;
+}
+
+/* Scrollbar Personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3e;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Alfombra Roja en el Header */
+.red-carpet-accent {
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #d4af37 20%, #ef4444 50%, #d4af37 80%, transparent 100%);
+}
+
+/* Ribbon de Edición */
+.edition-ribbon {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.25) 50%, rgba(212, 175, 55, 0.15) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
