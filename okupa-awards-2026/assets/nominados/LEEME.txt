@@ -1,0 +1,1 @@
+Poné acá las fotos nuevas para las opciones de voto y referencialas en data.js con image: "assets/nominados/archivo.jpg".

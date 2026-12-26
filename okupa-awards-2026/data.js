@@ -3,216 +3,156 @@
  * Puedes personalizar las categorías, amigos, fotos y fecha límite aquí.
  */
 
+// Los 8 integrantes del grupo
+const OKUPAS = [
+  { id: "lautaro_leones", name: "Lautaro Leones" },
+  { id: "augusto_costantini", name: "Augusto Costantini" },
+  { id: "lautaro_ferrero", name: "Lautaro Ferrero" },
+  { id: "santiago_reinaldi", name: "Santiago Reinaldi" },
+  { id: "tomas_fernandez", name: "Tomas Fernández" },
+  { id: "tomas_garbellotto", name: "Tomas Garbellotto" },
+  { id: "nacho_pages", name: "Nacho Pages" },
+  { id: "joaquin_darsie", name: "Joaquín Darsie" }
+];
+
+// Opciones para las categorías en las que se puede votar a cualquiera de los 8
+const TODOS_LOS_OKUPAS = OKUPAS.map(o => ({ id: o.id, name: o.name, profiles: [o.id] }));
+
 const OKUPA_DATA = {
   config: {
     editionYear: 2026,
     votingDeadline: "2026-12-31T23:59:59", // Fecha y hora límite para la cuenta regresiva
-    // Webhook URL opcional (Google Sheets Apps Script, Formspree, Make, Zapier, etc.)
-    // Si se deja vacío, la app guardará los votos localmente y simulará el envío exitoso.
-    webhookUrl: "", 
+    // Endpoint que manda cada boleta por mail (función serverless en /api/vote, ver README).
+    // Si se deja vacío, no se envía mail y el voto solo queda guardado en el navegador.
+    voteEmailEndpoint: "/api/vote",
+    // Webhook URL opcional ADICIONAL (Google Sheets Apps Script, Formspree, Make, Zapier, etc.)
+    webhookUrl: "",
     storageKeyVoted: "okupa_awards_2026_voted",
     storageKeyVotes: "okupa_awards_2026_user_votes",
     storageKeyVoter: "okupa_awards_2026_voter_name"
   },
 
   // Lista de amigos del grupo para el selector rápido (también se puede escribir un apodo)
-  friends: [
-    { id: "lautaro_leones", name: "Lautaro Leones" },
-    { id: "augusto_costantini", name: "Augusto Costantini" },
-    { id: "lautaro_ferrero", name: "Lautaro Ferrero" },
-    { id: "santiago_reinaldi", name: "Santiago Reinaldi" },
-    { id: "tomas_fernandez", name: "Tomas Fernández" },
-    { id: "tomas_garbellotto", name: "Tomas Garbellotto" },
-    { id: "nacho_pages", name: "Nacho Pages" },
-    { id: "joaquin_darsie", name: "Joaquín Darsie" }
-  ],
+  friends: OKUPAS,
 
   // Categorías y nominados
+  // type: "terna" (premio principal) o "mencion" (mención honorífica)
+  // nominees: TODOS_LOS_OKUPAS para votar a cualquiera de los 8, o una lista propia de opciones.
+  // En cada opción, subtitle (etiqueta sobre la foto) y desc (texto) son opcionales.
+  // Cada nominado puede mostrar su foto de 3 formas (en este orden de prioridad):
+  //   1. image: "assets/nominados/mi-foto.jpg"   -> una foto nueva subida a esa carpeta (o una URL)
+  //   2. profiles: ["joaquin_darsie"]             -> usa la foto de perfil de ese integrante
+  //      profiles: ["agus_id", "lauti_id"]        -> si son varios, arma un collage con sus fotos
+  //   3. sin image ni profiles                    -> muestra las iniciales del nominado
   categories: [
     {
-      id: "cat_momento",
-      title: "El Momento del Año",
-      icon: "trophy",
+      id: "simp",
+      type: "terna",
+      title: "Simp del Año",
+      icon: "heart",
       badgeColor: "gold",
-      description: "Esa anécdota épica que definió nuestro 2026 y quedará en los libros de historia del grupo.",
+      description: "El que más se arrastró por una mina en todo el 2026.",
       nominees: [
         {
-          id: "momento_asado",
-          name: "El Asado Épico bajo la Tormenta",
-          subtitle: "Agus y Franco",
-          desc: "Sostuvieron un paraguas sobre la parrilla durante 2 horas para salvar el costillar.",
-          image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&auto=format&fit=crop&q=80"
+          id: "simp_nacho",
+          name: "Nacho Pages",
+          desc: "Desviándose \"un poco\" por Altamira.",
+          profiles: ["nacho_pages"]
         },
         {
-          id: "momento_escapada",
-          name: "La Escapada Relámpago a las 3 AM",
-          subtitle: "Todo el grupo",
-          desc: "Alguien dijo '¿y si vamos a la playa ya?' y a las 6 AM estábamos viendo el amanecer.",
-          image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop&q=80"
+          id: "simp_augusto",
+          name: "Augusto Costantini",
+          desc: "Dejando tirados a Tomi y Lauti por irse a culear al centro.",
+          profiles: ["augusto_costantini"]
         },
         {
-          id: "momento_rescate",
-          name: "El Rescate del Michi Okupa",
-          subtitle: "Cami y Nico",
-          desc: "Un gatito apareció en la previa, comió jamón, fue bautizado 'Okupita' y ahora es la mascota.",
-          image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "momento_karaoke",
-          name: "El Concierto Impensado de Karaoke",
-          subtitle: "Lauti y Lucas",
-          desc: "Cantando temas de Luis Miguel a todo pulmón con una cuchara de micrófono hasta que cayó la policía.",
-          image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&auto=format&fit=crop&q=80"
+          id: "simp_joaco",
+          name: "Joaquín Darsie",
+          desc: "Por ponerse a culear con la Gordovich a unos metros de donde dormía la mamá.",
+          profiles: ["joaquin_darsie"]
         }
       ]
     },
     {
-      id: "cat_fail",
-      title: "El Fail del Año",
+      id: "shippeo",
+      type: "mencion",
+      title: "Shippeo del Año",
+      icon: "heart-handshake",
+      badgeColor: "gold",
+      description: "La pareja que el grupo más bancó este año.",
+      nominees: [
+        { id: "shippeo_garbe_pato", name: "Garbe / Pato", profiles: ["tomas_garbellotto"] },
+        { id: "shippeo_nacho_altamira", name: "Nacho / Altamira", profiles: ["nacho_pages"] },
+        { id: "shippeo_joaco_espanolita", name: "Joaco / La Españolita", profiles: ["joaquin_darsie"] }
+      ]
+    },
+    {
+      id: "laburante",
+      type: "terna",
+      title: "Laburante del Año",
+      icon: "briefcase",
+      badgeColor: "gold",
+      description: "El que más laburó en todo el 2026.",
+      nominees: TODOS_LOS_OKUPAS
+    },
+    {
+      id: "pajero",
+      type: "terna",
+      title: "Pajero del Año",
       icon: "flame",
-      badgeColor: "ruby",
-      description: "El papelón, blooper o descuido más legendario que no podemos parar de recordar.",
+      badgeColor: "gold",
+      description: "Un clásico de los Okupa Awards que vuelve a buscar dueño.",
+      nominees: TODOS_LOS_OKUPAS
+    },
+    {
+      id: "juego_de_mesa",
+      type: "mencion",
+      title: "Juego de Mesa del Año",
+      icon: "dice-5",
+      badgeColor: "gold",
+      description: "El juego que más disfrutamos en las juntadas.",
       nominees: [
-        {
-          id: "fail_audio",
-          name: "El Audio al Grupo Equivocado",
-          subtitle: "Juani",
-          desc: "Se quejó de los planes del finde mandando un audio de 3 minutos al mismo grupo donde estábamos todos.",
-          image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "fail_dormido",
-          name: "La Siesta en el Parlante del Boliche",
-          subtitle: "Mati",
-          desc: "Eran las 4:30 AM y se quedó profundamente dormido apoyado en un bafle de 500W con trap al palo.",
-          image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "fail_torta",
-          name: "Confundir Sal con Azúcar en el Postre",
-          subtitle: "Valen",
-          desc: "Cocinó unos brownies con sal fina creyendo que era azúcar impalpable. Los comimos igual por respeto.",
-          image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "fail_gps",
-          name: "El 'Atajo' que nos Mandó al Campo",
-          subtitle: "Franco",
-          desc: "Aseguró que conocía una calle sin semáforos y terminamos en un camino de tierra sin señal 40 min.",
-          image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&auto=format&fit=crop&q=80"
-        }
+        { id: "juego_munchkin", name: "Munchkin" },
+        { id: "juego_magical_athlete", name: "Magical Athlete" },
+        { id: "juego_monkey_palace", name: "Monkey Palace" },
+        { id: "juego_nunatak", name: "Nunatak" }
       ]
     },
     {
-      id: "cat_mvp",
-      title: "MVP del Grupo",
-      icon: "award",
+      id: "impuntual",
+      type: "terna",
+      title: "Impuntual del Año",
+      icon: "alarm-clock",
       badgeColor: "gold",
-      description: "Esa persona que siempre salvó las papas, puso la casa, manejó o mantuvo el espíritu vivo.",
-      nominees: [
-        {
-          id: "mvp_asador",
-          name: "Nico (El Maestro Asador)",
-          subtitle: "Fuego sagrado",
-          desc: "Estuvo al frente de más de 15 asados este año, siempre con la carne a punto y el chimichurri listo.",
-          image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "mvp_chofer",
-          name: "Lauti (El Conductor Designado)",
-          subtitle: "Ruedas de confianza",
-          desc: "Manejó ida y vuelta a todos lados, toleró la música desastrosa de todos y nos devolvió sanos y salvos.",
-          image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "mvp_casa",
-          name: "Sofi (La Anfitriona Suprema)",
-          subtitle: "La casa del pueblo",
-          desc: "Abrió las puertas de su living para previas, mundiales, partidas de cartas y bajones sin quejarse jamás.",
-          image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "mvp_botiquin",
-          name: "Cami (La Mamá del Grupo)",
-          subtitle: "Seguridad y logística",
-          desc: "Lleva siempre ibuprofeno, cargador de celular, toallitas húmedas y agua mineral a todos lados.",
-          image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80"
-        }
-      ]
+      description: "El que siempre está \"llegando en 5\".",
+      nominees: TODOS_LOS_OKUPAS
     },
     {
-      id: "cat_frase",
-      title: "Frase Célebre del 2026",
-      icon: "message-square-quote",
+      id: "virgen",
+      type: "mencion",
+      title: "Virgen del Año",
+      icon: "shield",
       badgeColor: "gold",
-      description: "Citas que marcaron una época y ahora son stickers obligatorios en nuestro WhatsApp.",
-      nominees: [
-        {
-          id: "frase_salgo",
-          name: "«Salgo a dar una vuelta y ya vuelvo»",
-          subtitle: "Dicha por: Lucas",
-          desc: "Apareció 16 horas después desayunando medialunas en otra provincia.",
-          image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "frase_copa",
-          name: "«La última y nos vamos a dormir, palabra»",
-          subtitle: "Dicha por: Nico",
-          desc: "Eran las 12:30 AM. La juntada terminó a las 8 de la mañana viendo el noticiero.",
-          image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "frase_tranqui",
-          name: "«Tranqui que entra, yo calculo bien el espacio»",
-          subtitle: "Dicha por: Mati",
-          desc: "Segundos antes de rayar una llanta contra el cordón de la vereda.",
-          image: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "frase_desenchufar",
-          name: "«No toques nada que eso explota»",
-          subtitle: "Dicha por: Juani",
-          desc: "Refiriéndose a la cafetera eléctrica que simplemente estaba enchufada.",
-          image: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=400&auto=format&fit=crop&q=80"
-        }
-      ]
+      description: "Un trofeo que nunca se repitió. ¿Quién hereda la corona?",
+      nominees: TODOS_LOS_OKUPAS
     },
     {
-      id: "cat_anfitrion",
-      title: "Mejor Anfitrión / Bajón Legendario",
-      icon: "utensils",
+      id: "revelacion",
+      type: "terna",
+      title: "Revelación del Año",
+      icon: "sparkles",
       badgeColor: "gold",
-      description: "El momento culinario que salvó la noche y alimentó a la manada okupa.",
-      nominees: [
-        {
-          id: "bajon_pizzas",
-          name: "Las Pizzas Caseras de la Madrugada",
-          subtitle: "Cocina de Sofi",
-          desc: "Masa fermentada a mano y 4 variedades recién salidas del horno a las 3:45 AM.",
-          image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "bajon_hamburguesas",
-          name: "Torneo de Smash Burgers al Disco",
-          subtitle: "Parrillada de Lauti",
-          desc: "Doble carne, cheddar derretido y panceta crocante para 12 personas sin parar.",
-          image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "bajon_picada",
-          name: "La Tabla Gigante de Quesos y Salames",
-          subtitle: "Aporte de Cami y Valen",
-          desc: "Más de un metro de tabla con quesos de campo, aceitunas y panes caseros.",
-          image: "https://images.unsplash.com/photo-1621996346565-e3d5d6281744?w=400&auto=format&fit=crop&q=80"
-        },
-        {
-          id: "bajon_helado",
-          name: "El Rescate de 3 Kilos de Helado Artesanal",
-          subtitle: "Comprado por Juani",
-          desc: "Cuando parecía que la noche moría, cayó con pistacho, dulce de leche granizado y sambayón.",
-          image: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=400&auto=format&fit=crop&q=80"
-        }
-      ]
+      description: "El que más nos sorprendió este año.",
+      nominees: TODOS_LOS_OKUPAS
+    },
+    {
+      id: "okupa",
+      type: "terna",
+      title: "Okupa del Año",
+      icon: "crown",
+      badgeColor: "gold",
+      description: "El premio máximo de la noche.",
+      nominees: TODOS_LOS_OKUPAS
     }
   ],
 
@@ -294,7 +234,7 @@ const OKUPA_DATA = {
       name: "Joaquín Darsie",
       alias: "El Rey del Palmarés",
       role: "Líder histórico en reconocimientos (9 galardones)",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80",
+      avatar: "assets/perfiles/joaquin_darsie.jpg",
       categoriesCount: 5,
       mentionsCount: 4,
       totalAwards: 9,
@@ -316,7 +256,7 @@ const OKUPA_DATA = {
       name: "Augusto Costantini",
       alias: "El Cuadruplete 2023",
       role: "Récord histórico de premios en una misma noche",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80",
+      avatar: "assets/perfiles/augusto_costantini.jpg",
       categoriesCount: 5,
       mentionsCount: 1,
       totalAwards: 6,
@@ -335,7 +275,7 @@ const OKUPA_DATA = {
       name: "Tomas Garbellotto",
       alias: "El Enano Definitivo",
       role: "Tetracampeón de Categorías",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&auto=format&fit=crop&q=80",
+      avatar: "assets/perfiles/tomas_garbellotto.jpg",
       categoriesCount: 4,
       mentionsCount: 1,
       totalAwards: 5,
@@ -353,7 +293,7 @@ const OKUPA_DATA = {
       name: "Santiago Reinaldi",
       alias: "El Organizador Supremo",
       role: "Okupa del Año 2025",
-      avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=300&auto=format&fit=crop&q=80",
+      avatar: "assets/perfiles/santiago_reinaldi.jpg",
       categoriesCount: 3,
       mentionsCount: 3,
       totalAwards: 6,
@@ -372,7 +312,7 @@ const OKUPA_DATA = {
       name: "Lautaro Ferrero",
       alias: "El Fantasma Pollera",
       role: "Bicampeón de Desaparecido",
-      avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&auto=format&fit=crop&q=80",
+      avatar: "assets/perfiles/lautaro_ferrero.jpg",
       categoriesCount: 3,
       mentionsCount: 2,
       totalAwards: 5,
@@ -390,7 +330,7 @@ const OKUPA_DATA = {
       name: "Nacho Pages",
       alias: "El Rey de la Pollera",
       role: "Bicampeón de Pollera (2024 & 2025)",
-      avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80",
+      avatar: "assets/perfiles/nacho_pages.jpg",
       categoriesCount: 2,
       mentionsCount: 2,
       totalAwards: 4,
@@ -407,7 +347,7 @@ const OKUPA_DATA = {
       name: "Lautaro Leones",
       alias: "El Okupa Gamer",
       role: "Okupa del Año 2024",
-      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300&auto=format&fit=crop&q=80",
+      avatar: "assets/perfiles/lautaro_leones.jpg",
       categoriesCount: 2,
       mentionsCount: 1,
       totalAwards: 3,
@@ -423,7 +363,7 @@ const OKUPA_DATA = {
       name: "Tomas Fernández",
       alias: "El Estratega de Copas",
       role: "Maestro de Juegos de Mesa",
-      avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300&auto=format&fit=crop&q=80",
+      avatar: "assets/perfiles/tomas_fernandez.jpg",
       categoriesCount: 2,
       mentionsCount: 1,
       totalAwards: 3,
