@@ -50,6 +50,9 @@ okupa-awards-2026/
 ├── styles.css               # Estilos oscuros, gradientes dorados, brillos y animaciones
 ├── data.js                  # Configuración, categorías, lista de amigos y datos históricos
 ├── app.js                   # Lógica reactiva, cuenta regresiva, localStorage y webhooks
+├── api/vote.js              # Función serverless (Vercel) que manda cada boleta por mail
+├── assets/perfiles/         # Fotos de perfil de los integrantes (<id>.jpg)
+├── assets/nominados/        # Fotos nuevas para las opciones de voto
 ├── google-sheets-script.js  # Script para recibir los votos en Google Sheets
 └── README.md                # Instrucciones de uso y personalización
 ```
@@ -91,32 +94,35 @@ config: {
 ```
 
 ### 2. Editar la Lista de Amigos
-En `data.js`, añade o quita amigos en el arreglo `friends`:
+En `data.js`, añade o quita amigos en el arreglo `OKUPAS` (se usa para el selector de votante y para las categorías donde se vota a cualquiera del grupo):
 ```javascript
-friends: [
-  { id: "lauti", name: "Lauti" },
-  { id: "nico", name: "Nico" },
+const OKUPAS = [
+  { id: "lautaro_leones", name: "Lautaro Leones" },
   ...
-]
+];
 ```
 
 ### 3. Editar o Agregar Categorías y Nominados
-Cada categoría contiene sus nominados con foto, título y descripción:
+Cada categoría es una `"terna"` o una `"mencion"` (mención honorífica). En `nominees` va `TODOS_LOS_OKUPAS` para votar a cualquiera de los 8, o una lista propia de opciones (`subtitle` y `desc` son opcionales):
 ```javascript
 {
-  id: "cat_momento",
-  title: "El Momento del Año",
-  icon: "trophy",
+  id: "laburante",
+  type: "terna",
+  title: "Laburante del Año",
+  icon: "briefcase",
   badgeColor: "gold",
-  description: "Esa anécdota épica que definió nuestro 2026...",
+  description: "El que más laburó en todo el 2026.",
+  nominees: TODOS_LOS_OKUPAS
+},
+{
+  id: "juego_de_mesa",
+  type: "mencion",
+  title: "Juego de Mesa del Año",
+  icon: "dice-5",
+  badgeColor: "gold",
+  description: "El juego que más disfrutamos en las juntadas.",
   nominees: [
-    {
-      id: "momento_asado",
-      name: "El Asado Épico bajo la Tormenta",
-      subtitle: "Agus y Franco",
-      desc: "Sostuvieron un paraguas sobre la parrilla...",
-      image: "URL_DE_LA_FOTO_O_AVATAR"
-    },
+    { id: "juego_munchkin", name: "Munchkin" },
     ...
   ]
 }
@@ -124,7 +130,67 @@ Cada categoría contiene sus nominados con foto, título y descripción:
 
 ---
 
-## 📊 ¿Cómo Conectar los Votos con Google Sheets?
+## 📸 Fotos de los Perfiles
+
+Cada integrante toma su foto de `assets/perfiles/<id>.jpg`, donde `<id>` es el id del perfil en `data.js`:
+
+| Integrante | Archivo |
+|---|---|
+| Joaquín Darsie | `assets/perfiles/joaquin_darsie.jpg` |
+| Augusto Costantini | `assets/perfiles/augusto_costantini.jpg` |
+| Tomas Garbellotto | `assets/perfiles/tomas_garbellotto.jpg` |
+| Santiago Reinaldi | `assets/perfiles/santiago_reinaldi.jpg` |
+| Lautaro Ferrero | `assets/perfiles/lautaro_ferrero.jpg` |
+| Nacho Pages | `assets/perfiles/nacho_pages.jpg` |
+| Lautaro Leones | `assets/perfiles/lautaro_leones.jpg` |
+| Tomas Fernández | `assets/perfiles/tomas_fernandez.jpg` |
+
+Si falta una foto se muestran las iniciales en dorado. Usá fotos cuadradas (~400x400) y livianas (menos de 300 KB). Para otro formato (`.png`, `.webp`) cambiá el `avatar` del perfil en `data.js`.
+
+## 🗳️ Fotos de las Opciones de Voto
+
+Cada nominado en `data.js` puede mostrar su imagen de tres formas:
+
+```javascript
+// a) Foto nueva: subila a assets/nominados/ (o usá una URL)
+{ id: "momento_asado", name: "El Asado Épico", subtitle: "Agus y Franco", desc: "...",
+  image: "assets/nominados/asado.jpg" }
+
+// b) Foto de perfil de un integrante
+{ id: "mvp_joaco", name: "Joaco", subtitle: "El Rey", desc: "...",
+  profiles: ["joaquin_darsie"] }
+
+// c) Varios integrantes: arma un collage con sus fotos de perfil (hasta 4)
+{ id: "momento_duo", name: "El Dúo", subtitle: "Augusto y Tomas", desc: "...",
+  profiles: ["augusto_costantini", "tomas_garbellotto"] }
+```
+
+Si el nominado tiene `image`, esa foto tiene prioridad sobre `profiles`.
+
+## 📧 Votos por Mail
+
+Cada boleta se manda por mail desde la función `api/vote.js` usando [Resend](https://resend.com) (plan gratis: 3.000 mails/mes).
+Si el mail no se puede mandar, la página muestra un error y **no** marca el voto como emitido, así la persona puede reintentar.
+
+1. Creá una cuenta en resend.com y generá una **API Key** (empieza con `re_`).
+2. En Vercel, cargá estas variables de entorno (Project → Settings → Environment Variables):
+   - `RESEND_API_KEY` = tu API key
+   - `VOTES_EMAIL_TO` = el mail que recibe los votos (separá varios con coma)
+   - `VOTES_EMAIL_FROM` (opcional) = remitente; por defecto `Okupa Awards <onboarding@resend.dev>`
+3. Sin dominio propio verificado en Resend, el remitente `onboarding@resend.dev` **solo puede mandar al mail con el que creaste la cuenta de Resend**. Para mandar a otros mails, verificá un dominio en Resend y usá un remitente de ese dominio.
+
+## ▲ Despliegue en Vercel
+
+1. Subí el repo a GitHub y en [vercel.com/new](https://vercel.com/new) importalo.
+2. En **Root Directory** elegí `okupa-awards-2026`. Framework Preset: **Other**. No hace falta comando de build.
+3. Cargá las variables de entorno del paso anterior y hacé **Deploy**.
+4. Cada `git push` a `main` vuelve a desplegar automáticamente.
+
+Para probar la API en tu compu: `npx vercel dev` dentro de `okupa-awards-2026` (con un archivo `.env.local` que tenga las variables). Con `iniciar_servidor.bat` la página funciona, pero sin mandar mails.
+
+---
+
+## 📊 ¿Cómo Conectar los Votos con Google Sheets? (opcional)
 
 1. Abre [Google Sheets](https://sheets.new) y crea una planilla llamada **"Votaciones Okupa Awards 2026"**.
 2. Ve al menú **Extensiones > Apps Script**.

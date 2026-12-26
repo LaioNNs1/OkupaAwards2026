@@ -13,6 +13,78 @@ const AppState = {
 // Elementos DOM principales
 let dom = {};
 
+/**
+ * ============================================================================
+ * FOTOS: perfiles, nominados y avatares de respaldo
+ * ============================================================================
+ */
+
+// Genera un avatar SVG (data URI) con las iniciales, en tonos dorados de gala.
+function initialsAvatar(name) {
+  const initials = String(name || "?")
+    .replace(/\(.*?\)/g, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(w => w[0].toUpperCase())
+    .join("") || "?";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2418"/><stop offset="1" stop-color="#0d0d12"/>
+    </linearGradient></defs>
+    <rect width="200" height="200" fill="url(#g)"/>
+    <text x="100" y="100" dy=".35em" text-anchor="middle" font-family="Georgia, serif"
+      font-size="80" font-weight="700" fill="#d4af37">${initials}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+// Atributo onerror para <img>: si la foto no existe, cae al avatar de iniciales.
+function imgFallbackAttr(name) {
+  const safe = String(name || "").replace(/["'\\<>]/g, "");
+  return `onerror="this.onerror=null;this.src=initialsAvatar('${safe}')"`;
+}
+
+function getProfileById(id) {
+  return (OKUPA_DATA.profiles || []).find(p => p.id === id);
+}
+
+// Lista de perfiles referenciados por un nominado (acepta string o array).
+function getNomineeProfiles(nominee) {
+  const ids = Array.isArray(nominee.profiles)
+    ? nominee.profiles
+    : (nominee.profiles ? [nominee.profiles] : []);
+  return ids.map(getProfileById).filter(Boolean);
+}
+
+// HTML de la imagen de un nominado: foto propia, foto(s) de perfil o iniciales.
+function renderNomineeMedia(nominee) {
+  const imgClass = "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105";
+
+  if (nominee.image) {
+    return `<img src="${nominee.image}" alt="${nominee.name}" loading="lazy" class="${imgClass}" ${imgFallbackAttr(nominee.name)} />`;
+  }
+
+  const profiles = getNomineeProfiles(nominee);
+  if (profiles.length === 1) {
+    const p = profiles[0];
+    return `<img src="${p.avatar}" alt="${p.name}" loading="lazy" class="${imgClass} object-[50%_40%]" ${imgFallbackAttr(p.name)} />`;
+  }
+  if (profiles.length > 1) {
+    const shown = profiles.slice(0, 4);
+    const cols = shown.length === 2 ? "grid-cols-2 grid-rows-1" : "grid-cols-2 grid-rows-2";
+    return `<div class="w-full h-full grid ${cols} gap-0.5 bg-black transition-transform duration-500 group-hover:scale-105">
+      ${shown.map((p, i) => `
+        <img src="${p.avatar}" alt="${p.name}" loading="lazy"
+          class="w-full h-full object-cover object-[50%_40%] ${shown.length === 3 && i === 0 ? "row-span-2" : ""}"
+          ${imgFallbackAttr(p.name)} />`).join("")}
+    </div>`;
+  }
+
+  return `<img src="${initialsAvatar(nominee.subtitle || nominee.name)}" alt="${nominee.name}" class="${imgClass}" />`;
+}
+
 // Inicialización cuando el DOM esté listo
 document.addEventListener("DOMContentLoaded", () => {
   cacheDOMElements();
@@ -184,7 +256,7 @@ function renderCategories() {
 
   dom.categoriesContainer.innerHTML = "";
 
-  OKUPA_DATA.categories.forEach((category, catIndex) => {
+  OKUPA_DATA.categories.forEach(category => {
     const categoryCard = document.createElement("div");
     categoryCard.className = "category-block glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden transition-all duration-300";
     categoryCard.id = `category-card-${category.id}`;
@@ -194,6 +266,9 @@ function renderCategories() {
     const badgeBg = isRuby 
       ? "bg-red-950/60 text-red-300 border-red-500/40" 
       : "bg-amber-950/60 text-amber-300 border-amber-500/40";
+    const typeLabel = category.type === "mencion" ? "Mención Honorífica" : "Terna";
+    // Con 3 opciones usamos 3 columnas para no dejar un hueco en la grilla
+    const gridCols = category.nominees.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
     const titleGradient = isRuby ? "text-ruby-gradient" : "text-gold-gradient";
 
     categoryCard.innerHTML = `
@@ -201,7 +276,7 @@ function renderCategories() {
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border ${badgeBg} mb-2">
             <i data-lucide="${category.icon || 'trophy'}" class="w-3.5 h-3.5"></i>
-            <span>Categoría #${catIndex + 1}</span>
+            <span>${typeLabel}</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-bold font-gala ${titleGradient}">${category.title}</h3>
           <p class="text-slate-400 text-sm sm:text-base mt-1">${category.description}</p>
@@ -213,7 +288,7 @@ function renderCategories() {
       </div>
 
       <!-- Grid de Nominados -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 ${gridCols} gap-4 sm:gap-6">
         ${category.nominees.map(nominee => `
           <div 
             class="nominee-card p-4 flex flex-col justify-between group" 
@@ -228,20 +303,15 @@ function renderCategories() {
 
             <!-- Imagen del Nominado -->
             <div class="relative w-full aspect-video sm:aspect-square rounded-xl overflow-hidden mb-3 border border-white/10 card-image-wrapper transition-all duration-300">
-              <img 
-                src="${nominee.image}" 
-                alt="${nominee.name}" 
-                loading="lazy" 
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80'"
-              />
+              ${renderNomineeMedia(nominee)}
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               
+              ${nominee.subtitle ? `
               <div class="absolute bottom-2 left-2 right-2">
                 <span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-black/60 text-amber-200 border border-amber-500/20 backdrop-blur-sm">
                   ${nominee.subtitle}
                 </span>
-              </div>
+              </div>` : ""}
             </div>
 
             <!-- Datos del Nominado -->
@@ -249,9 +319,10 @@ function renderCategories() {
               <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors leading-snug">
                 ${nominee.name}
               </h4>
+              ${nominee.desc ? `
               <p class="text-xs text-slate-300 mt-1 line-clamp-3 leading-relaxed">
                 ${nominee.desc}
-              </p>
+              </p>` : ""}
             </div>
 
             <!-- Botón táctil dentro de la tarjeta -->
@@ -402,7 +473,7 @@ function setupEventListeners() {
   // Compartir en WhatsApp
   if (dom.shareWhatsappBtn) {
     dom.shareWhatsappBtn.addEventListener("click", () => {
-      const text = encodeURIComponent("¡Ya dejé mis votos para los Okupa Awards 2026! 🏆 Entrá a votar tus momentos y fails favoritos.");
+      const text = encodeURIComponent("¡Ya dejé mis votos para los Okupa Awards 2026! 🏆 Entrá a votar las ternas y menciones de este año.");
       window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
     });
   }
@@ -444,7 +515,7 @@ async function handleVoteSubmission() {
       categoryTitle: cat.title,
       nomineeId: selectedNomineeId,
       nomineeName: nominee ? nominee.name : "N/A",
-      nomineeSubtitle: nominee ? nominee.subtitle : ""
+      nomineeSubtitle: (nominee && nominee.subtitle) || ""
     });
   });
 
@@ -455,7 +526,35 @@ async function handleVoteSubmission() {
     votes: detailedVotes
   };
 
-  // Intentar enviar al Webhook si está configurado
+  // 1) Enviar la boleta por mail (obligatorio si hay endpoint configurado)
+  const emailEndpoint = (OKUPA_DATA.config.voteEmailEndpoint || "").trim();
+  if (emailEndpoint && location.protocol !== "file:") {
+    try {
+      const res = await fetch(emailEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const isLocalhost = ["localhost", "127.0.0.1"].includes(location.hostname);
+      if (res.status === 404 && isLocalhost) {
+        console.warn("Servidor local sin /api/vote: se omite el envío por mail (solo pruebas).");
+      } else if (!res.ok) {
+        const info = await res.json().catch(() => ({}));
+        throw new Error(info.error || `Error ${res.status}`);
+      }
+      console.log("Boleta enviada por mail.");
+    } catch (err) {
+      console.error("No se pudo enviar la boleta por mail:", err);
+      dom.submitBtn.innerHTML = originalBtnHTML;
+      dom.submitBtn.disabled = false;
+      showSubmitError("No pudimos enviar tu voto. Revisá tu conexión y probá de nuevo. (" + err.message + ")");
+      return; // No se marca como votado: puede reintentar
+    }
+  } else {
+    console.log("Envío por mail desactivado (sin endpoint o abierto como archivo local).");
+  }
+
+  // 2) Intentar enviar al Webhook adicional si está configurado
   if (OKUPA_DATA.config.webhookUrl && OKUPA_DATA.config.webhookUrl.trim() !== "") {
     try {
       await fetch(OKUPA_DATA.config.webhookUrl, {
@@ -485,6 +584,20 @@ async function handleVoteSubmission() {
     showAlreadyVotedScreen(AppState.voterName, detailedVotes);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, 1000);
+}
+
+/**
+ * Muestra un mensaje de error debajo del botón de envío
+ */
+function showSubmitError(message) {
+  let box = document.getElementById("submit-error-msg");
+  if (!box) {
+    box = document.createElement("p");
+    box.id = "submit-error-msg";
+    box.className = "mt-3 text-sm text-red-300 bg-red-900/30 border border-red-500/40 rounded-xl px-4 py-2 text-center";
+    dom.submitBtn.insertAdjacentElement("afterend", box);
+  }
+  box.textContent = message;
 }
 
 /**
@@ -642,8 +755,8 @@ function renderProfiles() {
             <img 
               src="${p.avatar}" 
               alt="${p.name}" 
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-              onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80'"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
+              ${imgFallbackAttr(p.name)}
             />
           </div>
           <div>
